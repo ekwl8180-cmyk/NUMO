@@ -9,7 +9,7 @@ const emptyTopics = (): ProgressData['topics'] => ({
 });
 
 export const emptyProgress = (): ProgressData => ({
-  profile: null, settings: { sound: false }, solved: 0,
+  profile: null, settings: { sound: true }, solved: 0,
   correct: 0, correctRun: 0, xp: 0, streak: 0, lastActiveDate: null, days: {}, topics: emptyTopics(),
 });
 
@@ -18,7 +18,7 @@ export function loadProgress(): ProgressData {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return emptyProgress();
     const saved = JSON.parse(raw) as Partial<ProgressData>;
-    return { ...emptyProgress(), ...saved, topics: { ...emptyTopics(), ...saved.topics }, settings: { sound: false, ...saved.settings } };
+    return { ...emptyProgress(), ...saved, topics: { ...emptyTopics(), ...saved.topics }, settings: { sound: true, ...saved.settings } };
   } catch {
     return emptyProgress();
   }

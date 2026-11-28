@@ -4,6 +4,15 @@ body{background:#10120e;color:#f2f1e7}
 body:before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(#e5f3b6 0.65px,transparent .65px);background-size:17px 17px;mask-image:linear-gradient(to bottom,black,transparent 70%);z-index:-1}
 .page-pad,.practice-page,.result-page{position:relative}
 .page-pad{max-width:600px}
+.brand{gap:9px}
+.brand-mark{display:grid;width:39px;height:39px;place-items:center;letter-spacing:0;filter:drop-shadow(0 4px 12px #d6fa7022)}
+.brand-mark svg{display:block;width:100%;height:100%;overflow:visible}
+.brand-mark-shell{fill:#d6fa70}
+.brand-mark-n{fill:#171a11}
+.brand-mark-orbit{fill:#ff9b62;stroke:#10120e;stroke-width:2}
+.brand-name{font-size:14px;letter-spacing:3px;color:#f3f0e2}
+.brand-name span{margin-left:1px;color:#ff9b62}
+.brand-compact .brand-mark{width:34px;height:34px;font-size:26px}
 .practice-page{background:radial-gradient(circle at 88% 6%,#d6fa701c,transparent 24%),#10120e}
 .practice-page:before{content:'∑';position:absolute;right:24px;top:76px;color:#d6fa7018;font:700 86px/1 var(--head);pointer-events:none}
 .practice-header{border-bottom:1px solid #ffffff0b;padding-bottom:10px;height:54px}
