@@ -15,7 +15,7 @@ export function Topics() {
       const accuracy = stats.solved ? Math.round(stats.correct / stats.solved * 100) : 0;
       return <article className={`topic-detail-card color-${topic.color}`} key={topic.id}>
         <div className="topic-detail-top"><div className="topic-icon large">{topic.icon}</div><div className="topic-detail-title"><span>0{index + 1} · {topic.caption}</span><h2>{topic.name}</h2></div><Link to={`/practice/${topic.id}?level=1`} className="round-arrow" aria-label={`Начать: ${topic.name}`}><ArrowUpRight size={18} /></Link></div>
-        <div className="topic-detail-stats"><span>{stats.solved} задач</span><span>{stats.solved ? `${accuracy}% точность` : 'Пока нет решений'}</span><span><Sparkles size={13} /> {stats.correct * 10} XP</span></div>
+        <div className="topic-detail-stats"><span>{stats.solved} задач</span><span>{stats.solved ? `${accuracy}% точность` : 'Пока нет решений'}</span><span><Sparkles size={13} /> {stats.correct * 10 + (stats.solved - stats.correct) * 3} XP</span></div>
         <div className="progress-track topic-track"><i style={{ width: `${Math.max(stats.solved ? 6 : 0, accuracy)}%` }} /></div>
         <div className="difficulty-row">{([1, 2, 3] as const).map((level) => <Link key={level} to={`/practice/${topic.id}?level=${level}`} className="difficulty-link"><span className={`difficulty-dot difficulty-${level}`} />{difficultyNames[level]}<ArrowUpRight size={13} /></Link>)}</div>
       </article>;

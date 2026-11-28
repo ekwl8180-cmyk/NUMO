@@ -18,8 +18,8 @@ export function soundFeedback(kind: 'success' | 'error', enabled: boolean) {
   try {
     const context = new window.AudioContext();
     const volume = context.createGain();
-    // Five times louder than the previous version, with separate envelopes for each tone.
-    volume.gain.setValueAtTime(0.35, context.currentTime);
+    // Twice the previous gain, with distinct envelopes for each tone.
+    volume.gain.setValueAtTime(0.7, context.currentTime);
     volume.connect(context.destination);
     const playTone = (frequency: number, start: number, duration: number, type: OscillatorType) => {
       const oscillator = context.createOscillator();
