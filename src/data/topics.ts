@@ -10,4 +10,4 @@ export const topics: { id: TopicId; name: string; caption: string; icon: string;
 ];
 
 export const topicById = Object.fromEntries(topics.map((topic) => [topic.id, topic])) as Record<TopicId, (typeof topics)[number]>;
-export const difficultyNames = { 1: 'Лёгкий', 2: 'Средний', 3: 'Сложный' } as const;
+export const difficultyNames = { 1: 'Простой', 2: 'Средний', 3: 'Сложный' } as const;

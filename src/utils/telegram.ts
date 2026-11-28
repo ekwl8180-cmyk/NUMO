@@ -26,17 +26,25 @@ export function soundFeedback(kind: 'success' | 'error', enabled: boolean) {
   if (!enabled || typeof window === 'undefined') return;
   try {
     const context = new window.AudioContext();
-    const oscillator = context.createOscillator();
     const volume = context.createGain();
-    oscillator.type = 'sine';
-    oscillator.frequency.value = kind === 'success' ? 740 : 250;
-    volume.gain.setValueAtTime(0.035, context.currentTime);
-    volume.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.11);
-    oscillator.connect(volume);
+    // 0.07 is twice the previous 0.035 gain; incorrect answers use a distinct two-tone sound.
+    volume.gain.setValueAtTime(0.07, context.currentTime);
+    volume.gain.exponentialRampToValueAtTime(0.001, context.currentTime + (kind === 'success' ? 0.14 : 0.22));
     volume.connect(context.destination);
-    oscillator.start();
-    oscillator.stop(context.currentTime + 0.11);
-    oscillator.onended = () => { void context.close(); };
+    const playTone = (frequency: number, start: number, duration: number, type: OscillatorType) => {
+      const oscillator = context.createOscillator();
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, start);
+      oscillator.connect(volume);
+      oscillator.start(start);
+      oscillator.stop(start + duration);
+    };
+    if (kind === 'success') playTone(740, context.currentTime, 0.14, 'sine');
+    else {
+      playTone(220, context.currentTime, 0.1, 'triangle');
+      playTone(165, context.currentTime + 0.11, 0.11, 'triangle');
+    }
+    window.setTimeout(() => { void context.close(); }, kind === 'success' ? 190 : 270);
   } catch {
     // Sound output is optional when the browser blocks audio.
   }

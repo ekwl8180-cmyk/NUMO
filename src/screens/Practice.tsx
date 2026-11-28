@@ -31,16 +31,14 @@ export function Practice() {
   const [index, setIndex] = useState(0);
   const [question, setQuestion] = useState<Question>(() => generateQuestion(topic, level));
   const [selected, setSelected] = useState<string | null>(null);
-  const [typed, setTyped] = useState('');
   const [checked, setChecked] = useState<boolean | null>(null);
   const [correct, setCorrect] = useState(0);
   const [attempts, setAttempts] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const [startedAt] = useState(Date.now());
   const topicMeta = topicById[topic];
-  const answer = selected ?? typed.trim();
+  const answer = selected ?? '';
   const progressPercent = (index / QUESTIONS_PER_SESSION) * 100;
-  const isNumeric = /^-?\d+(?:[.,]\d+)?$/.test(question.answer);
 
   useEffect(() => { const timer = window.setInterval(() => setElapsed(Math.floor((Date.now() - startedAt) / 1000)), 1000); return () => window.clearInterval(timer); }, [startedAt]);
   useEffect(() => {
@@ -66,22 +64,21 @@ export function Practice() {
       navigate('/result', { state: { result } });
       return;
     }
-    setIndex(nextIndex); setQuestion(generateQuestion(topic, level)); setSelected(null); setTyped(''); setChecked(null);
+    setIndex(nextIndex); setQuestion(generateQuestion(topic, level)); setSelected(null); setChecked(null);
   };
 
-  const repeatSimilar = () => { setQuestion(generateQuestion(topic, level)); setSelected(null); setTyped(''); setChecked(null); };
+  const repeatSimilar = () => { setQuestion(generateQuestion(topic, level)); setSelected(null); setChecked(null); };
   const exit = () => { if (window.confirm('Завершить тренировку? Твои уже записанные ответы сохранятся.')) navigate('/topics'); };
 
   return <div className="practice-page">
     <header className="practice-header"><button className="icon-button" onClick={exit} aria-label="Назад"><ArrowLeft size={19} /></button><div className="practice-heading"><span>{topicMeta.name}</span><small>{difficultyNames[level]} уровень</small></div><div className="timer-chip"><Clock3 size={14} /> {clockText(elapsed)}</div></header>
     <div className="session-progress"><div className="progress-track"><i style={{ width: `${progressPercent}%` }} /></div><span>{index + 1}<small> / {QUESTIONS_PER_SESSION}</small></span></div>
     <AnimatePresence mode="wait"><motion.main className="question-area" key={`${index}-${question.prompt}`} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: .18 }}>
-      <div className="question-label"><span className={`topic-icon color-${topicMeta.color}`}>{topicMeta.icon}</span><span>ЗАДАЧА {String(index + 1).padStart(2, '0')}</span></div>
+      <div className="question-label"><span className={`topic-icon color-${topicMeta.color}`}>{topicMeta.icon}</span><span>ЗАДАЧА {String(index + 1).padStart(2, '0')} · {difficultyNames[level].toUpperCase()} УРОВЕНЬ</span></div>
       <h1 className="question-prompt">{question.prompt}</h1>
       {topic === 'geometry' && <GeometryVisual difficulty={level} />}
-      <div className="answer-label">ТВОЙ ОТВЕТ <span>{isNumeric ? 'Можно выбрать или ввести' : 'Выбери вариант'}</span></div>
-      <div className="answer-options">{question.options.map((option) => <button key={option} className={`answer-option ${selected === option ? 'selected' : ''} ${checked !== null && option === question.answer ? 'is-correct' : ''} ${checked === false && selected === option ? 'is-wrong' : ''}`} onClick={() => { if (checked === null) { setSelected(option); setTyped(''); } }} disabled={checked !== null}>{option}<span className="option-mark">{checked !== null && option === question.answer ? <Check size={16} /> : checked === false && selected === option ? <X size={16} /> : null}</span></button>)}</div>
-      {isNumeric && <div className="numeric-entry"><span>или</span><input aria-label="Ввести числовой ответ" inputMode="decimal" maxLength={16} value={typed} onChange={(event) => { setTyped(event.target.value.replace(/[^0-9.,-]/g, '')); setSelected(null); }} onKeyDown={(event) => { if (event.key === 'Enter') submit(); }} placeholder="Введи число" disabled={checked !== null} /></div>}
+      <div className="answer-label">ТВОЙ ОТВЕТ <span>Выбери вариант</span></div>
+      <div className="answer-options">{question.options.map((option) => <button key={option} className={`answer-option ${selected === option ? 'selected' : ''} ${checked !== null && option === question.answer ? 'is-correct' : ''} ${checked === false && selected === option ? 'is-wrong' : ''}`} onClick={() => { if (checked === null) setSelected(option); }} disabled={checked !== null}>{option}<span className="option-mark">{checked !== null && option === question.answer ? <Check size={16} /> : checked === false && selected === option ? <X size={16} /> : null}</span></button>)}</div>
       {checked !== null && <motion.div className={`answer-feedback ${checked ? 'feedback-good' : 'feedback-bad'}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}><div className="feedback-title">{checked ? <><Check size={16} /> Верно! Отличная работа</> : <><Lightbulb size={16} /> Разберём вместе</>}</div>{!checked && <p>Правильный ответ: <strong>{question.answer}</strong></p>}<ul>{question.explanation.map((line, i) => <li key={i}>{line}</li>)}</ul></motion.div>}
     </motion.main></AnimatePresence>
     <footer className="practice-footer">{checked === null ? <button className="button-primary" disabled={!answer} onClick={submit}>Проверить <Check size={17} /></button> : <div className="post-answer-actions"><button className="repeat-button" onClick={repeatSimilar}><RotateCcw size={16} /> Похожую</button><button className="button-primary" onClick={continueSession}>{index === QUESTIONS_PER_SESSION - 1 ? 'К результату' : 'Следующая задача'} <ArrowRight size={17} /></button></div>}<div className="no-pressure">Время — просто ориентир, не спеши ✦</div></footer>
