@@ -5,7 +5,7 @@ import { loadProgress, saveProgress, updateAnswer } from '../utils/storage';
 interface ProgressApi {
   data: ProgressData;
   setProfile: (profile: Profile) => void;
-  updateSettings: (key: 'sound' | 'vibration', value: boolean) => void;
+  updateSettings: (key: 'sound', value: boolean) => void;
   recordAnswer: (topic: TopicId, difficulty: Difficulty, correct: boolean) => void;
   reset: () => void;
 }
@@ -26,7 +26,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
 function loadProgressReset(): ProgressData {
   return {
-    profile: null, settings: { vibration: true, sound: false }, solved: 0, correct: 0, correctRun: 0, xp: 0,
+    profile: null, settings: { sound: false }, solved: 0, correct: 0, correctRun: 0, xp: 0,
     streak: 0, lastActiveDate: null, days: {},
     topics: { arithmetic: { solved: 0, correct: 0 }, fractions: { solved: 0, correct: 0 }, percentages: { solved: 0, correct: 0 }, equations: { solved: 0, correct: 0 }, geometry: { solved: 0, correct: 0 }, logic: { solved: 0, correct: 0 } },
   };

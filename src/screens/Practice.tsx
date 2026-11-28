@@ -5,19 +5,12 @@ import { useLocation, useNavigate, useParams, useSearchParams } from 'react-rout
 import { generateQuestion } from '../generators';
 import { useProgress } from '../hooks/ProgressContext';
 import { difficultyNames, topicById } from '../data/topics';
-import { haptic, soundFeedback } from '../utils/telegram';
+import { soundFeedback } from '../utils/telegram';
 import type { Difficulty, Question, SessionResult, TopicId } from '../types';
 
 const QUESTIONS_PER_SESSION = 5;
 const validTopics: TopicId[] = ['arithmetic', 'fractions', 'percentages', 'equations', 'geometry', 'logic'];
 const clockText = (seconds: number) => `${Math.floor(seconds / 60).toString().padStart(2, '0')}:${(seconds % 60).toString().padStart(2, '0')}`;
-
-function GeometryVisual({ difficulty }: { difficulty: Difficulty }) {
-  return <div className="geometry-visual"><svg viewBox="0 0 220 100" role="img" aria-label="Схема геометрической фигуры">{difficulty === 3
-    ? <><path d="M42 76 L82 24 L166 76 Z" fill="rgba(93,111,255,.08)" stroke="#8491ff" strokeWidth="2" /><path d="M82 24 L82 76" stroke="#7481e8" strokeDasharray="4 4" /><circle cx="82" cy="76" r="3" fill="#b9ef63" /></>
-    : <><path d="M48 25 H167 V73 H48 Z" fill="rgba(93,111,255,.08)" stroke="#8491ff" strokeWidth="2" /><path d="M48 82 H167" stroke="#7481e8" strokeWidth="1" /><circle cx="48" cy="82" r="2.5" fill="#b9ef63" /><circle cx="167" cy="82" r="2.5" fill="#b9ef63" /></>}
-    <text x="100" y="94" fill="#8e95a5" fontSize="10">схема, не в масштабе</text></svg></div>;
-}
 
 export function Practice() {
   const { topic: paramTopic } = useParams();
@@ -53,7 +46,6 @@ export function Practice() {
     const isCorrect = normalized === expected;
     setChecked(isCorrect); setCorrect((value) => value + (isCorrect ? 1 : 0)); setAttempts((value) => value + 1);
     recordAnswer(topic, level, isCorrect);
-    haptic(isCorrect ? 'success' : 'error', data.settings.vibration);
     soundFeedback(isCorrect ? 'success' : 'error', data.settings.sound);
   };
 
@@ -76,7 +68,6 @@ export function Practice() {
     <AnimatePresence mode="wait"><motion.main className="question-area" key={`${index}-${question.prompt}`} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: .18 }}>
       <div className="question-label"><span className={`topic-icon color-${topicMeta.color}`}>{topicMeta.icon}</span><span>ЗАДАЧА {String(index + 1).padStart(2, '0')} · {difficultyNames[level].toUpperCase()} УРОВЕНЬ</span></div>
       <h1 className="question-prompt">{question.prompt}</h1>
-      {topic === 'geometry' && <GeometryVisual difficulty={level} />}
       <div className="answer-label">ТВОЙ ОТВЕТ <span>Выбери вариант</span></div>
       <div className="answer-options">{question.options.map((option) => <button key={option} className={`answer-option ${selected === option ? 'selected' : ''} ${checked !== null && option === question.answer ? 'is-correct' : ''} ${checked === false && selected === option ? 'is-wrong' : ''}`} onClick={() => { if (checked === null) setSelected(option); }} disabled={checked !== null}>{option}<span className="option-mark">{checked !== null && option === question.answer ? <Check size={16} /> : checked === false && selected === option ? <X size={16} /> : null}</span></button>)}</div>
       {checked !== null && <motion.div className={`answer-feedback ${checked ? 'feedback-good' : 'feedback-bad'}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}><div className="feedback-title">{checked ? <><Check size={16} /> Верно! Отличная работа</> : <><Lightbulb size={16} /> Разберём вместе</>}</div>{!checked && <p>Правильный ответ: <strong>{question.answer}</strong></p>}<ul>{question.explanation.map((line, i) => <li key={i}>{line}</li>)}</ul></motion.div>}

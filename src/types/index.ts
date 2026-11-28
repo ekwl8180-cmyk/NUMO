@@ -18,7 +18,7 @@ export interface DayStats {
 
 export interface ProgressData {
   profile: Profile | null;
-  settings: { vibration: boolean; sound: boolean };
+  settings: { sound: boolean };
   solved: number;
   correct: number;
   correctRun: number;

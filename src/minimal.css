@@ -1,0 +1,30 @@
+/* Quiet geometry: a lighter, more focused NUMO interface. */
+body{background:#090a0d}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 62%);z-index:-1}
+.page-pad,.practice-page,.result-page{position:relative}
+.page-pad{max-width:600px}
+.practice-page{background:radial-gradient(circle at 88% 6%,#b9ef6312,transparent 24%),#090a0d}
+.practice-page:before{content:'∑';position:absolute;right:24px;top:76px;color:#b9ef6312;font:700 86px/1 var(--head);pointer-events:none}
+.practice-header{border-bottom:1px solid #ffffff0b;padding-bottom:10px;height:54px}
+.session-progress{margin:17px 0 28px}
+.question-label{width:max-content;max-width:100%;padding:5px 8px 5px 5px;border:1px solid #ffffff12;border-radius:999px;background:#ffffff05}
+.question-label .topic-icon{height:25px;width:25px;border-radius:50%;font-size:13px}
+.question-prompt{max-width:510px;margin:20px 0 30px;font-size:clamp(25px,7.5vw,35px);line-height:1.22;letter-spacing:-1.15px}
+.answer-label{padding-top:14px;border-top:1px solid #ffffff0d}
+.answer-options{gap:7px}
+.answer-option{min-height:58px;border-radius:9px;background:#0f1116;box-shadow:none}
+.answer-option.selected{background:#e9ecff;color:#12131a;border-color:#e9ecff}
+.answer-option.is-correct{background:#c8f17c;color:#18200d;border-color:#c8f17c}
+.answer-option.is-wrong{background:#2a151b;color:#ffc6cf;border-color:#ec7185}
+.button-primary{border-radius:9px;background:#edf0ff;color:#161823;box-shadow:none}
+.button-primary:active{filter:brightness(.92)}
+.repeat-button{border-radius:9px;background:transparent}
+.no-pressure{opacity:.65}
+.topic-detail-card,.profile-info-panel,.settings-panel,.stat-card,.achievement-card{border-radius:11px;background:#101217;box-shadow:none}
+.topic-detail-card{padding:14px 13px}
+.difficulty-link{border-radius:7px;background:transparent}
+.profile-hero{border-radius:11px;background:#101217}
+.profile-avatar{border-radius:11px;background:#dce1ff;color:#171922}
+.setting-icon{border-radius:8px;background:#1b1e26}
+.privacy-note{border-radius:10px}
+@media(min-width:520px){.practice-page{border-left:1px solid #ffffff0a;border-right:1px solid #ffffff0a}}

@@ -13,38 +13,32 @@ export function initTelegram() {
   }
 }
 
-export function haptic(kind: 'success' | 'error', enabled: boolean) {
-  if (!enabled) return;
-  try {
-    WebApp.HapticFeedback.notificationOccurred(kind);
-  } catch {
-    // Haptics are optional outside Telegram.
-  }
-}
-
 export function soundFeedback(kind: 'success' | 'error', enabled: boolean) {
   if (!enabled || typeof window === 'undefined') return;
   try {
     const context = new window.AudioContext();
     const volume = context.createGain();
-    // 0.07 is twice the previous 0.035 gain; incorrect answers use a distinct two-tone sound.
-    volume.gain.setValueAtTime(0.07, context.currentTime);
-    volume.gain.exponentialRampToValueAtTime(0.001, context.currentTime + (kind === 'success' ? 0.14 : 0.22));
+    // Five times louder than the previous version, with separate envelopes for each tone.
+    volume.gain.setValueAtTime(0.35, context.currentTime);
     volume.connect(context.destination);
     const playTone = (frequency: number, start: number, duration: number, type: OscillatorType) => {
       const oscillator = context.createOscillator();
       oscillator.type = type;
       oscillator.frequency.setValueAtTime(frequency, start);
-      oscillator.connect(volume);
+      const envelope = context.createGain();
+      envelope.gain.setValueAtTime(0.9, start);
+      envelope.gain.exponentialRampToValueAtTime(0.001, start + duration);
+      oscillator.connect(envelope);
+      envelope.connect(volume);
       oscillator.start(start);
       oscillator.stop(start + duration);
     };
-    if (kind === 'success') playTone(740, context.currentTime, 0.14, 'sine');
+    if (kind === 'success') playTone(880, context.currentTime, 0.18, 'sine');
     else {
-      playTone(220, context.currentTime, 0.1, 'triangle');
-      playTone(165, context.currentTime + 0.11, 0.11, 'triangle');
+      playTone(260, context.currentTime, 0.12, 'triangle');
+      playTone(155, context.currentTime + 0.13, 0.16, 'triangle');
     }
-    window.setTimeout(() => { void context.close(); }, kind === 'success' ? 190 : 270);
+    window.setTimeout(() => { void context.close(); }, kind === 'success' ? 230 : 340);
   } catch {
     // Sound output is optional when the browser blocks audio.
   }
